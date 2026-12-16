@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 12 - Sistema Solar estático</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// PRÁCTICA 12: Sol, Mercurio y Tierra.
+// Completarás después los seis planetas restantes.
+
+// 1. Declaramos las variables GENERALES.
+let centroX, centroY, escala, diametroSol;
+
+// 2. Mercurio: radio orbital, diámetro y ángulo.
+let radioMercurio, diametroMercurio, anguloMercurio;
+
+// 3. Tierra: radio orbital, diámetro y ángulo.
+let radioTierra, diametroTierra, anguloTierra, velocidadTierra; 
+
+// 4. Radios orbitales, diametros y ángulos
+let radioVenus, diametroVenus, anguloVenus;
+let radioMarte, diametroMarte, anguloMarte;
+let radioJupiter, diametroJupiter, anguloJupiter;
+let radioSaturno, diametroSaturno, anguloSaturno;
+let radioUrano, diametroUrano, anguloUrano;
+let radioNeptuno, diametroNeptuno, anguloNeptuno;
+
+function setup() {
+
+  // 4. Creamos el lienzo y calculamos su centro.
+  createCanvas(800, 800);
+  centroX = width / 2;
+  centroY = height / 2;
+  escala = min(width, height);
+
+
+
+  // Diámetro del Sol: depende del tamaño del lienzo.
+  diametroSol = escala * 0.08;
+
+  // 5. Inicializamos las variables de MERCURIO.
+  radioMercurio = escala * 0.11;
+  diametroMercurio = escala * 0.012;
+  anguloMercurio = 0;
+
+  // 6. Inicializamos las variables de la TIERRA.
+  radioTierra = escala * 0.20;
+  diametroTierra = diametroSol * 0.28;
+  anguloTierra = PI / 2;
+  velocidadTierra = 0.01;
+
+  // 7. Inicializamos las variables de VENUS.
+  radioVenus = escala * 0.15;
+  diametroVenus = escala * 0.020;
+  anguloVenus = PI / 4;
+
+  // 8. Inicializamos las variables de MARTE.
+  radioMarte = escala * 0.245;
+  diametroMarte = escala * 0.014;
+  anguloMarte = 3 * PI / 4;
+
+  // 9. Inicializamos las variables de JUPITER.
+  radioJupiter = escala * 0.30;
+  diametroJupiter = escala * 0.0525;
+  anguloJupiter = PI;
+
+  // 10. Inicializamos las variables de SATURNO.
+  radioSaturno = escala * 0.365;
+  diametroSaturno = escala * 0.0425;
+  anguloSaturno = 5 * PI / 4;
+
+  // 11. Inicializamos las variables de URANO.
+  radioUrano = escala * 0.425;
+  diametroUrano = escala * 0.030;
+  anguloUrano = 3 * PI / 2;
+
+  // 12. Inicializamos las variables de NEPTUNO.
+  radioNeptuno = escala * 0.465;
+  diametroNeptuno = escala * 0.030;
+  anguloNeptuno = 7 * PI / 4;
+
+
+
+// Coordenadas calculadas de ambos planetas.
+let xMercurio, yMercurio;
+let xTierra, yTierra;
+let xVenus, yVenus;
+let xMarte, yMarte;
+let xJupiter, yJupiter;
+let xSaturno, ySaturno;
+let xUrano, yUrano;
+let xNeptuno, yNeptuno;
+
+
+
+}
+
+
+function draw() {
+
+background(12, 20, 43)
+
+  // Diámetro del Sol: depende del tamaño del lienzo.
+  diametroSol = escala * 0.08;
+
+ 
+
+  // 8. Dibujamos las DOS órbitas conocidas.
+  // circle() necesita el DIÁMETRO, no el radio.
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioMercurio);
+  circle(centroX, centroY, 2 * radioTierra);
+
+  // Órbita de VENUS
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioVenus);
+
+  // Órbita de MARTE
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioMarte);
+
+  // Órbita de JUPITER
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioJupiter);
+
+  // Órbita de SATURNO
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioSaturno);
+
+  // Órbita de URANO
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioUrano);
+
+  // Órbita de NEPTUNO
+  noFill();
+  stroke(90);
+  circle(centroX, centroY, 2 * radioNeptuno);
+  
+
+
+
+
+  // 9. Dibujamos el SOL en el centro.
+  noStroke();
+  fill(255, 210, 0);
+  circle(centroX, centroY, diametroSol);
+
+
+  // 10. Calculamos la posición de MERCURIO.
+  xMercurio = centroX + cos(anguloMercurio) * radioMercurio;
+  yMercurio = centroY + sin(anguloMercurio) * radioMercurio;
+
+  // Dibujamos Mercurio con su propio color.
+  fill(165);
+  circle(xMercurio, yMercurio, diametroMercurio);
+
+
+  // 11. Calculamos la posición de la TIERRA.
+  xTierra = centroX + cos(anguloTierra) * radioTierra;
+  yTierra = centroY + sin(anguloTierra) * radioTierra;
+
+  // Dibujamos la Tierra con otro color.
+  fill(50, 140, 230);
+  circle(xTierra, yTierra, diametroTierra);
+  anguloTierra = anguloTierra + velocidadTierra; 
+
+
+  // 12. Calculamos la posición de VENUS.
+  xVenus = centroX + cos(anguloVenus) * radioVenus;
+  yVenus = centroY + sin(anguloVenus) * radioVenus;
+
+  // Dibujamos Venus con otro color.
+  fill(146, 133, 144);
+  circle(xVenus, yVenus, diametroVenus);
+
+
+ // 13. Calculamos la posición de MARTE.
+  xMarte = centroX + cos(anguloMarte) * radioMarte;
+  yMarte = centroY + sin(anguloMarte) * radioMarte;
+
+  // Dibujamos Marte con otro color.
+  fill(207, 100, 84);
+  circle(xMarte, yMarte, diametroMarte);
+
+
+ // 14. Calculamos la posición de JUPITER.
+  xJupiter = centroX + cos(anguloJupiter) * radioJupiter;
+  yJupiter = centroY + sin(anguloJupiter) * radioJupiter;
+
+  // Dibujamos Jupiter con otro color.
+  fill(172, 129, 129);
+  circle(xJupiter, yJupiter, diametroJupiter);
+
+
+ // 15. Calculamos la posición de SATURNO.
+  xSaturno = centroX + cos(anguloSaturno) * radioSaturno;
+  ySaturno = centroY + sin(anguloSaturno) * radioSaturno;
+
+  // Dibujamos Saturno con otro color.
+  fill(165, 145, 134);
+  circle(xSaturno, ySaturno, diametroSaturno);
+
+
+// 16. Calculamos la posición de URANO.
+  xUrano = centroX + cos(anguloUrano) * radioUrano;
+  yUrano = centroY + sin(anguloUrano) * radioUrano;
+
+  // Dibujamos Urano con otro color.
+  fill(172, 229, 238);
+  circle(xUrano, yUrano, diametroUrano);
+
+
+// 17. Calculamos la posición de NEPTUNO.
+  xNeptuno = centroX + cos(anguloNeptuno) * radioNeptuno;
+  yNeptuno = centroY + sin(anguloNeptuno) * radioNeptuno;
+
+  // Dibujamos Neptuno con otro color.
+  fill(0, 125, 172);
+  circle(xNeptuno, yNeptuno, diametroNeptuno);
+
+
+
+}
+</script>
+</body>
+</html>
